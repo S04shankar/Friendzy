@@ -16,4 +16,5 @@ urlpatterns = [
     path('inbox/', views.inbox, name='inbox'),
     path('chat/<str:username>/', views.chat, name='chat'),
     path('notifications/', views.notifications, name='notifications'),
+    path('search/', views.search_users, name='search_users'),
 ]

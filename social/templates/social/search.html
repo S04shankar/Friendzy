@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Users - Friendzy</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 650px;
+            margin: auto;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+        h2, a { color: #6c4cff; }
+        input, button {
+            padding: 10px;
+            border-radius: 8px;
+        }
+        button {
+            background: #6c4cff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h2>Search Users</h2>
+        <form method="get" action="{% url 'search_users' %}">
+            <input type="text" name="q"
+                   placeholder="Enter username"
+                   value="{{ query }}">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    {% for user in users %}
+        <div class="card">
+            <h3>{{ user.username }}</h3>
+            <a href="{% url 'user_profile' user.username %}">
+                View Profile
+            </a>
+        </div>
+    {% empty %}
+        {% if query %}
+            <p>No users found.</p>
+        {% endif %}
+    {% endfor %}
+
+    <a href="{% url 'home' %}">Back to Home</a>
+</div>
+</body>
+</html>

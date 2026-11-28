@@ -336,6 +336,11 @@
             <a href="{% url 'login' %}">Login</a>
             <a href="{% url 'register' %}">Register</a>
         {% endif %}
+       <form method="get" action="{% url 'search_users' %}">
+    <input type="text" name="q"
+           placeholder="Search username">
+    <button type="submit">Search</button>
+</form>
     </div>
 </nav>
 

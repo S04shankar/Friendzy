@@ -1,3 +1,5 @@
+from django.contrib.auth import get_user_model
+from django.contrib.auth.decorators import login_required
 from .models import Notification
 from django.contrib.auth.models import User
 from django.db.models import Q
@@ -305,4 +307,18 @@ def notifications(request):
 
     return render(request, 'social/notifications.html', {
         'user_notifications': user_notifications,
+    })
+@login_required
+def search_users(request):
+    query = request.GET.get('q', '').strip()
+    users = get_user_model().objects.none()
+
+    if query:
+        users = get_user_model().objects.filter(
+            username__icontains=query
+        )
+
+    return render(request, 'social/search.html', {
+        'users': users,
+        'query': query,
     })
